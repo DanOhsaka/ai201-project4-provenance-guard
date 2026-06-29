@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Provenance Guard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <div class="bg-gradient"></div>
+  <div class="page">
+    <header class="hero">
+      <div class="hero-badge">Attribution &amp; Transparency</div>
+      <h1>Provenance <em>Guard</em></h1>
+      <p class="hero-sub">
+        Classify creative text, score confidence across multiple signals, and surface
+        fair transparency labels — with a path to appeal.
+      </p>
+    </header>
+
+    <main class="grid">
+      <div class="center-stack">
+        <section class="card card-submit">
+          <div class="card-header">
+            <h2>Submit Content</h2>
+            <span class="pill">POST /submit</span>
+          </div>
+          <form id="submit-form">
+            <label for="creator-id">Creator ID</label>
+            <input id="creator-id" type="text" placeholder="e.g. jane-writer" required />
+
+            <label for="content-text">Text to analyze</label>
+            <p class="sample-hint">Try a sample — click to fill the text box:</p>
+            <div class="sample-chips" id="sample-chips">
+              <button type="button" class="chip chip-ai" data-sample="likely_ai">Likely AI</button>
+              <button type="button" class="chip chip-human" data-sample="likely_human">Likely Human</button>
+              <button type="button" class="chip chip-uncertain" data-sample="formal_human">Formal Human</button>
+              <button type="button" class="chip chip-uncertain" data-sample="edited_ai">Edited AI</button>
+            </div>
+            <textarea
+              id="content-text"
+              rows="8"
+              placeholder="Paste a poem, story excerpt, or blog post..."
+              required
+            ></textarea>
+
+            <button type="submit" class="btn btn-primary" id="submit-btn">
+              Analyze Attribution
+            </button>
+          </form>
+        </section>
+
+        <div class="results-row hidden" id="results-row">
+          <section class="card card-result" id="result-card">
+            <div class="card-header">
+              <h2>Classification Result</h2>
+              <span class="attribution-badge" id="attribution-badge">—</span>
+            </div>
+
+            <div class="confidence-block">
+              <div class="confidence-top">
+                <span>Confidence</span>
+                <strong id="confidence-value">—</strong>
+              </div>
+              <div class="meter">
+                <div class="meter-fill" id="confidence-meter"></div>
+              </div>
+            </div>
+
+            <div class="label-box" id="label-box">
+              <p id="label-text"></p>
+            </div>
+
+            <div class="signals">
+              <div class="signal">
+                <span class="signal-name">LLM signal</span>
+                <div class="signal-bar"><div id="llm-bar"></div></div>
+                <span class="signal-val" id="llm-score">—</span>
+              </div>
+              <div class="signal">
+                <span class="signal-name">Stylometry</span>
+                <div class="signal-bar"><div id="stylo-bar"></div></div>
+                <span class="signal-val" id="stylo-score">—</span>
+              </div>
+            </div>
+
+            <div class="meta">
+              <span>Content ID</span>
+              <code id="content-id">—</code>
+            </div>
+          </section>
+
+          <section class="card card-appeal" id="appeal-card">
+            <div class="card-header">
+              <h2>File an Appeal</h2>
+              <span class="pill">POST /appeal</span>
+            </div>
+            <p class="hint">Disagree with the result? Explain why and we'll queue it for human review.</p>
+            <form id="appeal-form">
+              <label for="appeal-reasoning">Your reasoning</label>
+              <textarea
+                id="appeal-reasoning"
+                rows="4"
+                placeholder="I wrote this myself because..."
+                required
+              ></textarea>
+              <button type="submit" class="btn btn-secondary">Submit Appeal</button>
+            </form>
+            <p class="appeal-success hidden" id="appeal-success"></p>
+          </section>
+        </div>
+      </div>
+
+      <section class="card card-log">
+        <div class="card-header">
+          <h2>Audit Log</h2>
+          <button type="button" class="btn btn-ghost" id="refresh-log">Refresh</button>
+        </div>
+        <div id="log-entries" class="log-entries">
+          <p class="loading">Loading entries…</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>API: <a href="/api">/api</a> · <a href="/health">/health</a> · <a href="/log">/log</a></span>
+    </footer>
+  </div>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 import os
 
 from dotenv import load_dotenv
-from flask import Flask, jsonify, request
+from flask import Flask, jsonify, render_template, request
 from flask_limiter import Limiter
 from flask_limiter.util import get_remote_address
 
@@ -32,6 +32,29 @@ limiter = Limiter(
 )
 
 init_db()
+
+
+@app.route("/", methods=["GET"])
+def index():
+    return render_template("index.html")
+
+
+@app.route("/api", methods=["GET"])
+def api_info():
+    return jsonify(
+        {
+            "service": "Provenance Guard",
+            "message": "API is running. Use the endpoints below (POST routes need a tool like curl or Postman).",
+            "endpoints": {
+                "GET /": "Web dashboard",
+                "GET /api": "This page",
+                "GET /health": "Health check",
+                "POST /submit": '{"text": "...", "creator_id": "..."}',
+                "POST /appeal": '{"content_id": "...", "creator_reasoning": "..."}',
+                "GET /log": "View audit log entries",
+            },
+        }
+    )
 
 
 @app.route("/health", methods=["GET"])
